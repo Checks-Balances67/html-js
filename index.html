@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An accessible contact form with client-side validation.">
+  <title>Contact us</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+      <p class="eyebrow">We'd love to hear from you</p>
+      <h1 id="form-title">Get in touch</h1>
+      <p class="intro">Fill out the form below and we'll get back to you soon.</p>
+
+      <form id="contact-form" novalidate>
+        <div id="form-error" class="form-message form-message--error" role="alert" aria-live="assertive" hidden></div>
+        <div id="form-success" class="form-message form-message--success" role="status" hidden>Thanks! Your message has been submitted.</div>
+
+        <div class="field">
+          <label for="name">Full name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="field-error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint">
+          <p class="hint" id="phone-hint">Optional</p>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject <span aria-hidden="true">*</span></label>
+          <select id="subject" name="subject" required aria-describedby="subject-error">
+            <option value="">Choose a subject</option>
+            <option value="question">General question</option>
+            <option value="feedback">Feedback</option>
+            <option value="support">Support</option>
+          </select>
+          <p class="field-error" id="subject-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+          <p class="field-error" id="message-error" hidden></p>
+        </div>
+
+        <button class="submit-button" type="submit">Send message</button>
+      </form>
+    </section>
+
+    <section class="quote-card" aria-labelledby="quote-title">
+      <div>
+        <p class="eyebrow">A little inspiration</p>
+        <h2 id="quote-title">Advice for today</h2>
+      </div>
+      <p id="advice" class="advice" aria-live="polite">Select the button for a random piece of advice.</p>
+      <button id="advice-button" class="secondary-button" type="button">Get advice</button>
+    </section>
+  </main>
+</body>
+</html>
